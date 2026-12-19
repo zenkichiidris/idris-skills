@@ -1,0 +1,23 @@
+{
+  "name": "idris-skills",
+  "owner": {
+    "name": "Idris"
+  },
+  "plugins": [
+    {
+      "name": "chas-video",
+      "source": "./plugins/chas-video",
+      "description": "Skill pembuatan video edukasi HSE PT CHAS"
+    },
+    {
+      "name": "affiliate-shopee",
+      "source": "./plugins/affiliate-shopee",
+      "description": "Skill pembuatan video affiliator Shopee"
+    },
+    {
+      "name": "konten-kreatif",
+      "source": "./plugins/konten-kreatif",
+      "description": "Konten Kreatif: video inspiratif"
+    }
+  ]
+}
