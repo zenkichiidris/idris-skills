@@ -27,5 +27,11 @@ Disarikan dari batch 1–3 `school-of-hard-knocks-2` (10 video per batch). Kerja
 6. `bash _work/finish.sh <folder>` = bersihkan folder (MP4 + CAPTION.md + thumbnail.jpg), buat salinan tablet 720p (<30 MB), lalu SendUserFile MP4 + thumbnail.
 7. Selesai batch: `touch _work/STOP` untuk mematikan antrean.
 
+## Musik & SFX (Suno, konektor `Suno_MCP`)
+- Folder bersama di PC: `D:\01. IDRIS\CLAUDE PROJECT\_suno\`. Cek dulu; file yang sudah ada langsung dipakai ulang.
+- Belum ada di folder: `audio-download` dengan ID klip, tanpa `confirm`. Kalau jawabannya `requires_credit`, tanya user dulu (1 kredit download per klip), baru ulangi dengan `confirm: true`.
+- Generate baru hanya kalau tidak ada yang cocok: `audio-create` (`instrumental: true`, isi `style` dan `duration`) atau `sounds-create`. Pilih 1 dari 2 hasil, lalu tambahkan nama + ID-nya ke daftar ini.
+- Musik lebih pendek dari video → ulangi (loop) dengan crossfade pendek. Volume musik turun di bawah VO; target loudness akhir tetap.
+
 ## Laporan akhir
 Tabel # | Folder | Narasumber | Durasi | Loudness, plus catatan: klaim yang tidak terverifikasi, makian yang dipotong, pewawancara yang terlihat sekilas.

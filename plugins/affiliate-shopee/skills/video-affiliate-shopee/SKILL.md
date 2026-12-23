@@ -31,5 +31,19 @@ Disarikan dari batch affiliate (mis. celana-107..116). Kerja hemat token: baca h
 2. QA tiap video: durasi, loudness, sheet frame (produk terlihat, teks tidak bertabrakan).
 3. Bersihkan folder (MP4 + caption + thumbnail), kirim salinan 720p ke tablet.
 
+## Musik & SFX (Suno, konektor `Suno_MCP`)
+- Klip siap pakai, gilir musiknya antarvideo dalam satu batch:
+  - `shopee-ceria.mp3` (51 dtk, bisa loop): `6c64cf97-a06f-44cf-a4b2-4491b920dd1e`
+  - `shopee-energik.mp3` (40 dtk, bisa loop): `a506690b-b6cc-4704-9511-e097fb36086d`
+  - `shopee-santai.mp3` (60 dtk, tidak mulus kalau di-loop): `23e0fccf-dba1-444f-b9df-1412deb9b136`
+  - `sfx-whoosh.mp3` (pindah scene): `387a15b6-3687-4495-bab3-f679cac63cdc`
+  - `sfx-kasir.mp3` (harga muncul): `93f9d311-bf73-4919-bd4a-479f1dd2502b`
+  - `sfx-pop.mp3` (teks alasan muncul): `c97fb1c1-0b1a-467e-976d-7b5d6aa389bf`
+- Folder bersama di PC: `D:\01. IDRIS\CLAUDE PROJECT\_suno\`. Cek dulu; file yang sudah ada langsung dipakai ulang.
+- Belum ada di folder: `audio-download` dengan ID klip, tanpa `confirm`. Kalau jawabannya `requires_credit`, tanya user dulu (1 kredit download per klip), baru ulangi dengan `confirm: true`.
+- Generate baru hanya kalau tidak ada yang cocok: `audio-create` (`instrumental: true`, isi `style` dan `duration`) atau `sounds-create`. Pilih 1 dari 2 hasil, lalu tambahkan nama + ID-nya ke daftar ini.
+- Musik lebih pendek dari video → ulangi (loop) dengan crossfade pendek. Volume musik turun di bawah VO; target loudness akhir tetap.
+- Gambar Suno (`image-create`) hanya untuk latar; produk selalu dari foto/video penjual.
+
 ## Laporan akhir
 Tabel produk | harga (normal) | rating/terjual | durasi, plus produk yang diganti beserta alasannya dan pengingat cek komisi.
