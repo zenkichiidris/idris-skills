@@ -35,5 +35,15 @@ Disarikan dari seri `jual-unit` ep 1–16 (mis. 12 Tadano GR-1000XL, 16 Zoomlion
 - Unit Cirebon/Jakarta yang punya foto sudah habis (per 2026-12-19); sisanya mode tanpa kota.
 - Musik hanya dicek angka volumenya; sebutkan itu di laporan.
 
+## Musik & SFX (Suno, konektor `Suno_MCP`)
+- Backsound standar (pilihan user), gilir antarvideo:
+  - `chas-jualan-gagah.mp3` (70 dtk; crane besar, excavator): `46eb156e-9f4f-4f4e-a462-9d7e6663dc8c`
+  - `chas-jualan-profesional.mp3` (75 dtk; menonjolkan data unit): `45ea5af9-ea4f-4821-99a7-a573252705c5`
+- Folder bersama di PC: `D:\01. IDRIS\CLAUDE PROJECT\_suno\`. Cek dulu; file yang sudah ada langsung dipakai ulang.
+- Belum ada di folder: `audio-download` dengan ID klip, tanpa `confirm`. Kalau jawabannya `requires_credit`, tanya user dulu (1 kredit download per klip), baru ulangi dengan `confirm: true`.
+- Generate baru hanya kalau tidak ada yang cocok: `audio-create` (`instrumental: true`, isi `style` dan `duration`) atau `sounds-create`. Pilih 1 dari 2 hasil, lalu tambahkan nama + ID-nya ke daftar ini.
+- Musik lebih pendek dari video → ulangi (loop) dengan crossfade pendek. Volume musik turun di bawah VO; target loudness akhir tetap.
+- Gambar Suno (`image-create`) hanya untuk latar tanpa alat berat; bentuk crane/truk buatannya salah. Alat dan unit selalu pakai footage/foto asli.
+
 ## Laporan akhir
 Tabel No | Unit (kode, merek model, ton) | Durasi, plus hasil cek: resolusi, LUFS, nomor admin, still, folder bersih. Tambahkan catatan data yang janggal, foto kurang, dan status copy ke drive.
