@@ -1,6 +1,6 @@
 ---
 name: video-affiliate-shopee
-description: Bikin batch video affiliate Shopee (racun Shopee, keranjang kuning) dari produk berlabel Promo XTRA+ yang punya video penjual — riset produk, naskah "3 alasan", render, sampai MP4 + caption siap upload, dan draft Buffer untuk Threads, TikTok, YouTube. Pakai setiap kali user minta video affiliate/affiliator Shopee, racun Shopee, atau review produk Shopee, atau upload video affiliate ke Threads/TikTok/YouTube/Facebook.
+description: Bikin batch video affiliate Shopee (racun Shopee, keranjang kuning) dari produk berlabel Promo XTRA+ yang punya video penjual — riset produk, naskah "3 alasan", render, sampai MP4 + caption siap upload, dan upload lewat Buffer (TikTok + YouTube terjadwal, Threads draft). Pakai setiap kali user minta video affiliate/affiliator Shopee, racun Shopee, atau review produk Shopee, atau upload video affiliate ke Threads/TikTok/YouTube/Facebook.
 ---
 
 # Video Affiliate Shopee
@@ -34,13 +34,13 @@ Disarikan dari batch affiliate (mis. celana-107..116). Kerja hemat token: baca h
 ## Upload ke Buffer (Threads, TikTok, YouTube)
 Hanya jika user minta upload. Ambil channel dari `get_account` → `list_channels`; jangan menebak ID. Paket gratis: 3 channel, 10 post terjadwal per channel. Facebook Page hanya jika channel-nya ada di daftar (`facebook.type: reel`, 3–90 detik, caption FB lengkap).
 1. **Unggah video sekali per produk**: `upload_asset` dengan `file` (nama + ukuran byte persis, maks 100 MB), lalu `curl -X PUT --data-binary` ke URL yang diberikan, dari mesin tempat file berada. Tunggu `ready` di `list_assets`, lalu pakai ID yang sama untuk semua channel.
-2. **Satu draft per channel** (`create_post`, `saveToDraft: true`, `schedulingType: automatic`). Jangan dijadwalkan atau diterbitkan kecuali user memintanya dengan jelas.
+2. **Satu post per channel** (`create_post`, `schedulingType: automatic`). **TikTok dan YouTube langsung masuk jadwal** (`mode: addToQueue`); **Threads selalu draft** (`saveToDraft: true`) karena link diisi user. Jangan pakai `shareNow` kecuali diminta.
    - **Threads**: caption maks **400 byte UTF-8** termasuk hashtag (batas 500; sisanya untuk link; cek `wc -c`), plus baris `Link: [ISI LINK AFFILIATE]`.
    - **TikTok**: caption pendek + "link di bio", `isBrandedContent: true` (konten berkomisi). Link di caption tidak bisa diklik.
    - **YouTube**: `type: short` (vertikal, maks 3 menit), `title` maks 100 karakter, `categoryId: "26"`, `madeForKids: false`, deskripsi + "link di profil channel". Link di deskripsi Shorts tidak bisa diklik.
    - `isAiGenerated: true` di TikTok/YouTube jika visualnya AI realistis.
 3. Jangan mengarang link. Di semua caption tulis bahwa ini konten affiliate.
-4. Sebelum membuat draft, cek `list_posts` (status draft, scheduled, sent) supaya tidak dobel. Batch pertama: 1 video dulu, tunggu user mengecek, baru sisanya.
+4. Sebelum membuat post, cek `list_posts` (status draft, scheduled, sent) supaya tidak dobel dan antrean tidak lewat 10 per channel.
 
 ## Musik & SFX (Suno, konektor `Suno_MCP`)
 - Klip siap pakai, gilir musiknya antarvideo dalam satu batch:
